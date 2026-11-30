@@ -1,6 +1,6 @@
 {
-  "date": "2026-11-30",
-  "weekday": "월요일",
+  "date": "2026-12-01",
+  "weekday": "화요일",
   "cards": [
     {
       "name": "여사제",
@@ -8,19 +8,19 @@
       "slug": "2-high-priestess"
     },
     {
-      "name": "죽음",
-      "symbol": "🦋",
-      "slug": "13-death"
+      "name": "매달린 사람",
+      "symbol": "🔄",
+      "slug": "12-hanged-man"
     },
     {
-      "name": "심판",
-      "symbol": "📯",
-      "slug": "20-judgement"
+      "name": "교황",
+      "symbol": "⛪",
+      "slug": "5-hierophant"
     }
   ],
-  "summary": "오늘은 「직관」의 에너지가 흐르는 날이에요. 내면의 목소리에 귀를 기울이세요. 답은 이미 당신 안에 있어요. 다만 「끝과시작」과 관련된 부분은 조심하고, 심판이 주는 「부활」…",
+  "summary": "오늘은 「직관」의 에너지가 흐르는 날이에요. 내면의 목소리에 귀를 기울이세요. 답은 이미 당신 안에 있어요. 다만 「희생」과 관련된 부분은 조심하고, 교황이 주는 「전통」의 …",
   "luckyColor": "소프트 그린",
   "luckyColorHex": "#86efac",
-  "luckyNumber": 9,
-  "url": "/blog/daily/2026-11-30.html"
+  "luckyNumber": 3,
+  "url": "/blog/daily/2026-12-01.html"
 }
