@@ -15,7 +15,7 @@ test.describe('SEO 최적화 (ZEMA-2573)', () => {
       expect(robots).toBe('index, follow');
 
       const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
-      expect(canonical).toBe('https://taronyang.com/');
+      expect(canonical).toBe('https://taronyang.zemystudio.com/');
 
       const twitterCard = await page.locator('meta[name="twitter:card"]').getAttribute('content');
       expect(twitterCard).toBe('summary_large_image');
@@ -148,13 +148,15 @@ test.describe('SEO 최적화 (ZEMA-2573)', () => {
       }
     });
 
-    test('루트 파비콘 — favicon.ico와 apple-touch-icon.png가 200', async ({ request }) => {
+    test('루트 파비콘 — favicon.ico와 /icons/apple-touch-icon.png가 200', async ({ request }) => {
       const favicon = await request.get('/favicon.ico');
       expect(favicon.status(), '/favicon.ico should be 200').toBe(200);
       expect(favicon.headers()['content-type']).toContain('image/');
 
-      const appleIcon = await request.get('/apple-touch-icon.png');
-      expect(appleIcon.status(), '/apple-touch-icon.png should be 200').toBe(200);
+      // HTML <link rel="apple-touch-icon">는 /icons/apple-touch-icon.png를 가리킴
+      // (backend/src/index.ts의 /favicon.ico 전용 라우트와 달리 루트 복사본은 없음)
+      const appleIcon = await request.get('/icons/apple-touch-icon.png');
+      expect(appleIcon.status(), '/icons/apple-touch-icon.png should be 200').toBe(200);
       expect(appleIcon.headers()['content-type']).toContain('image/');
     });
 
