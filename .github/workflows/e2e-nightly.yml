@@ -12,7 +12,9 @@ on:
 
 jobs:
   e2e-full:
-    runs-on: ubuntu-latest
+    # ci.yml e2e-smoke와 동일 사유: Playwright 1.59.1은 ubuntu26.04 바이너리가
+    # 없으므로 24.04로 고정.
+    runs-on: ubuntu-24.04
     # main 헤드 기준으로 실행 (nightly는 main 회귀 감지가 목적)
     env:
       BASE_URL: http://127.0.0.1:8000
