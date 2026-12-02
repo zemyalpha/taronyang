@@ -1,26 +1,26 @@
 {
-  "date": "2026-12-01",
-  "weekday": "화요일",
+  "date": "2026-12-02",
+  "weekday": "수요일",
   "cards": [
     {
-      "name": "여사제",
-      "symbol": "🌙",
-      "slug": "2-high-priestess"
+      "name": "절제",
+      "symbol": "🏺",
+      "slug": "14-temperance"
     },
     {
-      "name": "매달린 사람",
-      "symbol": "🔄",
-      "slug": "12-hanged-man"
+      "name": "여황제",
+      "symbol": "👑",
+      "slug": "3-empress"
     },
     {
-      "name": "교황",
-      "symbol": "⛪",
-      "slug": "5-hierophant"
+      "name": "운명의 수레바퀴",
+      "symbol": "🎡",
+      "slug": "10-wheel-of-fortune"
     }
   ],
-  "summary": "오늘은 「직관」의 에너지가 흐르는 날이에요. 내면의 목소리에 귀를 기울이세요. 답은 이미 당신 안에 있어요. 다만 「희생」과 관련된 부분은 조심하고, 교황이 주는 「전통」의 …",
-  "luckyColor": "소프트 그린",
-  "luckyColorHex": "#86efac",
-  "luckyNumber": 3,
-  "url": "/blog/daily/2026-12-01.html"
+  "summary": "오늘은 「균형」의 에너지가 흐르는 날이에요. 모든 것의 균형이 필요한 시기예요. 극단을 피하고 중용을 지키세요. 다만 「풍요」와 관련된 부분은 조심하고, 운명의 수레바퀴가 주…",
+  "luckyColor": "스카이 블루",
+  "luckyColorHex": "#38bdf8",
+  "luckyNumber": 8,
+  "url": "/blog/daily/2026-12-02.html"
 }
