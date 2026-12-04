@@ -1,26 +1,26 @@
 {
-  "date": "2026-12-04",
-  "weekday": "금요일",
+  "date": "2026-12-05",
+  "weekday": "토요일",
   "cards": [
     {
-      "name": "심판",
-      "symbol": "📯",
-      "slug": "20-judgement"
+      "name": "악마",
+      "symbol": "😈",
+      "slug": "15-devil"
     },
     {
-      "name": "정의",
-      "symbol": "⚖️",
-      "slug": "11-justice"
+      "name": "힘",
+      "symbol": "🦁",
+      "slug": "8-strength"
     },
     {
-      "name": "운명의 수레바퀴",
-      "symbol": "🎡",
-      "slug": "10-wheel-of-fortune"
+      "name": "태양",
+      "symbol": "☀️",
+      "slug": "19-sun"
     }
   ],
-  "summary": "오늘은 「부활」의 에너지가 흐르는 날이에요. 인생의 전환점이에요. 과거를 되돌아보고 새로운 소명을 따르세요. 다만 「공정」과 관련된 부분은 조심하고, 운명의 수레바퀴가 주는 …",
-  "luckyColor": "선셋 오렌지",
-  "luckyColorHex": "#fb923c",
-  "luckyNumber": 4,
-  "url": "/blog/daily/2026-12-04.html"
+  "summary": "오늘은 「집착」의 에너지가 흐르는 날이에요. 무언가에 지나치게 집착하고 있을 수 있어요. 스스로를 옭아매는 것에서 벗어나세요. 다만 「용기」와 관련된 부분은 조심하고, 태양이…",
+  "luckyColor": "라벤더 퍼플",
+  "luckyColorHex": "#a78bfa",
+  "luckyNumber": 3,
+  "url": "/blog/daily/2026-12-05.html"
 }
