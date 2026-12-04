@@ -27,8 +27,13 @@ analyticsRouter.post('/event', (req: Request, res: Response) => {
     return res.status(400).json({ error: 'events array required' });
   }
 
-  // Cap batch size to prevent abuse
-  const batch = events.slice(0, 20);
+  // 배치 크기 상한 — 초과 시 자동 잘림 대신 400으로 명시 거부 (#318)
+  // (PR #146의 Zod 배치 스키마 max(20)과 동일 계약, 자동 잘림 방지)
+  if (events.length > 20) {
+    return res.status(400).json({ error: 'events batch exceeds 20 items' });
+  }
+
+  const batch = events;
   const db = getDb();
   const ip = (req.headers['x-forwarded-for'] as string || req.socket.remoteAddress || '').split(',')[0].trim();
   const ua = req.headers['user-agent'] || '';

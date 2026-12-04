@@ -20,7 +20,8 @@ test.describe('타로 상담 페이지', () => {
     await page.goto('/tarot');
     await page.locator('.cat-btn').first().click();
     await page.locator('button', { hasText: '카드 뽑기' }).click();
-    await expect(page.locator('#loading')).toBeVisible({ timeout: 5000 });
+    // #loading은 transient 상태라 빠른 응답(예: gzip 압축) 시 관측 불가 (레이스) —
+    // 최종 결과만 어설션 (#318 스테일 테스트 정합화, pages.spec.ts와 동일 패턴)
     await expect(page.locator('#card-area .tarot-card')).toHaveCount(10, { timeout: 10000 });
   });
 
