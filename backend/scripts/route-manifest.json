@@ -1,0 +1,36 @@
+{
+  "comment": "dist/src 라우트 패리티 체크 매니페스트 (#320, ZEMA-5670). routes 항목은 backend/src와 backend/dist 양쪽에 반드시 존재해야 하는 라우트 정의(따옴표 포함 니들). requiredFiles/minDirCounts는 미푸시 회수 파일 존재 가드. 라우트를 의도적으로 제거·변경할 때만 이 매니페스트를 함께 수정할 것.",
+  "routes": [
+    "route: '/'",
+    "route: '/tarot'",
+    "route: '/daily'",
+    "route: '/history'",
+    "route: '/mypage'",
+    "route: '/login'",
+    "route: '/pricing'",
+    "route: '/faq'",
+    "route: '/admin'",
+    "'/static/js'",
+    "'/static/css'",
+    "'/static/icons'",
+    "'/sw.js'",
+    "'/manifest.json'",
+    "'/icons'",
+    "'/blog/daily'",
+    "'/blog'",
+    "'/cards'",
+    "'/assets'",
+    "'/sitemap.xml'",
+    "'/robots.txt'",
+    "'/rss.xml'",
+    "'/og-image.png'",
+    "'/favicon.ico'",
+    "'404.html'"
+  ],
+  "requiredFiles": [
+    "frontend/404.html"
+  ],
+  "minDirCounts": {
+    "frontend/cards": 79
+  }
+}
