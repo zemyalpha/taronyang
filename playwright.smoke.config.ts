@@ -25,6 +25,12 @@ export default defineConfig({
     baseURL,
     headless: true,
     actionTimeout: 8000,
+    // 스모크는 제품 동작 게이트이지 PWA 게이트가 아니다.
+    // SW 첫 설치 claim → controllerchange → app.js reload 가 링크 클릭 내비게이션을
+    // 취소하는 경합(#318 'SW 첫방문 리로드', 제품 수정은 PR #325 대기 중)이
+    // CI의 느린 환경에서 재현된다(실행 47425091571 main.spec.ts:42). SW 등록을 차단해
+    // 스모크를 결정론적으로 유지한다. SW/PWA 스펙은 야간 풀 실행(기본 config)에서 검증한다.
+    serviceWorkers: 'block',
   },
   projects: [
     { name: 'chromium', use: { browserName: 'chromium' } },
