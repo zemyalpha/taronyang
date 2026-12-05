@@ -82,7 +82,8 @@ test.describe('PWA — Service Worker', () => {
     });
 
     expect(swState.registered).toBeTruthy();
-    expect(swState.scope).toContain('localhost:8000');
+    // 스코프는 현재 오리진과 일치해야 함 — 포트 하드코드 금지 (격리 서버 검증 가능, #318)
+    expect(swState.scope).toContain(new URL(page.url()).origin);
   });
 
   test('오프라인 폴백 동작', async ({ page, context }) => {

@@ -36,14 +36,14 @@ test.describe('사용자 추적 분석 도구 (ZEMA-2638 / ZEMA-2639)', () => {
       expect(body.stored).toBe(3);
     });
 
-    test('배치 크기 제한 (25개 → 20개 캡)', async ({ request }) => {
+    test('배치 크기 제한 (25개 → 400 거부)', async ({ request }) => {
+      // 배치 상한 20 초과 시 자동 잘림(cap) 대신 400으로 명시 거부 —
+      // 스키마 max(20) 계약과 정합화 (#318 스테일 테스트)
       const events = Array.from({ length: 25 }, (_, i) => ({ name: `evt_${i}` }));
       const res = await request.post('/api/analytics/event', {
         data: { events },
       });
-      expect(res.status()).toBe(201);
-      const body = await res.json();
-      expect(body.stored).toBe(20);
+      expect(res.status()).toBe(400);
     });
 
     test('빈 events 배열 → 400', async ({ request }) => {
