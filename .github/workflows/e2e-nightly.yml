@@ -18,6 +18,9 @@ jobs:
     # main 헤드 기준으로 실행 (nightly는 main 회귀 감지가 목적)
     env:
       BASE_URL: http://127.0.0.1:8000
+      # GitHub #329 — blog 스펙(zema-2785/2804)의 GH Pages 프리뷰 등가 URL.
+      # 아래 "Start GH Pages preview-equivalent static server" 스텝이 :9100 을 띄운다.
+      QA_BASE_URL: http://localhost:9100/taronyang
       PORT: '8000'
       HOST: 127.0.0.1
       NODE_ENV: development
@@ -38,6 +41,13 @@ jobs:
 
       - name: Install root dependencies (Playwright)
         run: npm ci
+
+      # GitHub #329 — blog 카드/정적 자산 기대치(/taronyang/*, /static/css, /cards/*)는
+      # 빌드 산출물(gh-pages-build/) 기준으로 작성돼 있다. 프리뷰 등가물을 만들려면
+      # 먼저 빌드를 돌려야 한다. 빌드 스크립트는 노드 내장 모듈만 사용(네트워크/의존 없음),
+      # TUNNEL_URL/GSC/GA4 env 는 선택값이며 미설정 시 우아한 no-op 이다.
+      - name: Build frontend for GH Pages preview equivalence
+        run: node scripts/build-gh-pages.mjs
 
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium
@@ -71,6 +81,30 @@ jobs:
           tail -50 /tmp/e2e-backend.log
           exit 1
 
+      # GitHub #329 — blog 스펙의 환경성 실패(93%의 대부분) 해소.
+      # QA 실측에서 blog 스펙은 GH Pages 프리뷰 기본값(localhost:9100/taronyang)을
+      # 기대하는데 서버가 없어 ECONNREFUSED 로 실패했다. 프리뷰 등가물로
+      # gh-pages-build/ 트리(위 빌드 스텝 산출물)를 /taronyang 접두(+ 루트 경로)로
+      # 정적 서빙한다 — 배포물과 동일한 산출물이므로 blog 실패는 실제 회귀 신호가 된다.
+      - name: Start GH Pages preview-equivalent static server
+        run: |
+          SERVE_ROOT=gh-pages-build SITE_PREFIX=/taronyang PORT=9100 nohup node e2e/test-server.mjs > /tmp/e2e-static.log 2>&1 &
+          echo "STATIC_PID=$!" >> "$GITHUB_ENV"
+
+      - name: Wait for static server (blog)
+        run: |
+          for i in $(seq 1 15); do
+            if curl -sf "http://localhost:9100/taronyang/blog/" > /dev/null 2>&1; then
+              echo "Static server healthy after ${i}s"
+              curl -s -o /dev/null -w "blog index: %{http_code}\n" "http://localhost:9100/taronyang/blog/"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "Static server failed; log tail:"
+          tail -30 /tmp/e2e-static.log
+          exit 1
+
       - name: Run full E2E suite
         run: npx playwright test --reporter=html
 
@@ -84,7 +118,14 @@ jobs:
             echo "- 커밋: ${GITHUB_SHA}"
             echo "- 상태: 실패 — 회귀 의심 항목은 아래 아티팩트 리포트 확인"
             echo ""
-            echo "알려진 한도: LLM 키(ZAI_API_KEY)가 없어 인증·LLM 의존 스펙은 환경 요인으로 실패할 수 있다 (이슈 #324 논의포인트 3)."
+            echo "### 신호/잡음 분류 기준 (#329)"
+            echo ""
+            echo "- blog 계열(zema-2785/2804): :9100 정적 프리뷰 서버로 서빙됨 — 실패 시 실제 콘텐츠 회귀 후보"
+            echo "- /blog/* 404(today-meta 등): PR #327 병합 전까지 백엔드 라우트 부재로 실패 가능 (환경성)"
+            echo "- tarot 401 기대치: PR #326 병합 전까지 스테일 기대치로 실패 가능 (환경성)"
+            echo "- SW reload/scope 계열: PR #325 병합 시 해소 (환경성)"
+            echo "- 인증·LLM 의존 스펙: LLM 키(ZAI_API_KEY) 부재로 실패 가능 (환경성 — 이슈 #324 논의포인트 3)"
+            echo "- 위 항목 제외 잔여 실패 = 실제 회귀 신호"
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload HTML report
@@ -96,4 +137,5 @@ jobs:
             playwright-report/
             test-results/
             /tmp/e2e-backend.log
+            /tmp/e2e-static.log
           retention-days: 14
