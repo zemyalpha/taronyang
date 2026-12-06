@@ -1,26 +1,26 @@
 {
-  "date": "2026-12-06",
-  "weekday": "일요일",
+  "date": "2026-12-07",
+  "weekday": "월요일",
   "cards": [
     {
-      "name": "세계",
-      "symbol": "🌍",
-      "slug": "21-world"
+      "name": "죽음",
+      "symbol": "🦋",
+      "slug": "13-death"
     },
     {
-      "name": "황제",
-      "symbol": "🏛️",
-      "slug": "4-emperor"
+      "name": "전차",
+      "symbol": "⚡",
+      "slug": "7-chariot"
     },
     {
-      "name": "바보",
-      "symbol": "🃏",
-      "slug": "0-fool"
+      "name": "교황",
+      "symbol": "⛪",
+      "slug": "5-hierophant"
     }
   ],
-  "summary": "오늘은 「완성」의 에너지가 흐르는 날이에요. 하나의 큰 순환이 완성되고 있어요. 지금까지의 노력이 아름답게 완성될 거예요. 다만 「권위」와 관련된 부분은 조심하고, 바보가 주…",
-  "luckyColor": "소프트 그린",
-  "luckyColorHex": "#86efac",
-  "luckyNumber": 4,
-  "url": "/blog/daily/2026-12-06.html"
+  "summary": "오늘은 「끝과시작」의 에너지가 흐르는 날이에요. 하나의 장이 끝나고 새로운 장이 시작돼요. 과거를 내려놓고 변화를 받아들이세요. 다만 「승리」와 관련된 부분은 조심하고, 교황…",
+  "luckyColor": "선셋 오렌지",
+  "luckyColorHex": "#fb923c",
+  "luckyNumber": 6,
+  "url": "/blog/daily/2026-12-07.html"
 }
