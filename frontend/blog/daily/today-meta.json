@@ -1,26 +1,26 @@
 {
-  "date": "2026-12-07",
-  "weekday": "월요일",
+  "date": "2026-12-08",
+  "weekday": "화요일",
   "cards": [
-    {
-      "name": "죽음",
-      "symbol": "🦋",
-      "slug": "13-death"
-    },
     {
       "name": "전차",
       "symbol": "⚡",
       "slug": "7-chariot"
     },
     {
-      "name": "교황",
-      "symbol": "⛪",
-      "slug": "5-hierophant"
+      "name": "심판",
+      "symbol": "📯",
+      "slug": "20-judgement"
+    },
+    {
+      "name": "여사제",
+      "symbol": "🌙",
+      "slug": "2-high-priestess"
     }
   ],
-  "summary": "오늘은 「끝과시작」의 에너지가 흐르는 날이에요. 하나의 장이 끝나고 새로운 장이 시작돼요. 과거를 내려놓고 변화를 받아들이세요. 다만 「승리」와 관련된 부분은 조심하고, 교황…",
-  "luckyColor": "선셋 오렌지",
-  "luckyColorHex": "#fb923c",
-  "luckyNumber": 6,
-  "url": "/blog/daily/2026-12-07.html"
+  "summary": "오늘은 「승리」의 에너지가 흐르는 날이에요. 강한 의지로 목표를 향해 전진할 때예요. 승리는 가까워요. 다만 「부활」과 관련된 부분은 조심하고, 여사제가 주는 「직관」의 메시…",
+  "luckyColor": "골드",
+  "luckyColorHex": "#fbbf24",
+  "luckyNumber": 8,
+  "url": "/blog/daily/2026-12-08.html"
 }
