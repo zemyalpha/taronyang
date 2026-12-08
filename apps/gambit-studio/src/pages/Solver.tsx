@@ -376,7 +376,7 @@ export default function Solver() {
   // --- Render ---
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_400px] xl:grid-cols-[minmax(0,1fr)_440px]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_400px] xl:grid-cols-[minmax(0,1fr)_440px]">
       <section aria-label="Chess board">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
@@ -397,7 +397,7 @@ export default function Solver() {
           </div>
         </div>
 
-        <div ref={boardWrapRef} className="w-full max-w-[640px]">
+        <div ref={boardWrapRef} className="w-full min-w-0 max-w-[640px]">
           <Chessboard
             id="gambit-board"
             position={boardPosition as ChessboardProps['position']}
