@@ -20,11 +20,12 @@ test.describe('오늘의 운세 페이지', () => {
     await expect(zodiacButtons).toHaveCount(12);
   });
 
-  test('별자리 선택 → 운세 로딩 → 결과 표시', async ({ page }) => {
+  test('별자리 선택 → 운세 결과 표시', async ({ page }) => {
     test.setTimeout(60000);
     await page.goto('/daily');
     await page.locator('.z-btn').first().click();
-    await expect(page.locator('#loading')).toBeVisible();
+    // #loading은 transient 상태라 캐시 히트 시 관측 불가 (레이스) —
+    // 최종 결과만 어설션 (#318 스테일 테스트 정합화)
     await expect(page.locator('#result')).toBeVisible({ timeout: 45000 });
     await expect(page.locator('#result-zodiac')).toHaveText('양자리');
     await expect(page.locator('#result-detail')).not.toBeEmpty();
