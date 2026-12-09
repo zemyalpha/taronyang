@@ -9,6 +9,7 @@
     "start": "node dist/index.js",
     "lint": "eslint src/",
     "test": "jest --coverage",
+    "check:route-parity": "node scripts/route-parity.js",
     "prepare": "husky"
   },
   "dependencies": {
