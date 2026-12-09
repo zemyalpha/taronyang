@@ -1,26 +1,26 @@
 {
-  "date": "2026-12-08",
-  "weekday": "화요일",
+  "date": "2026-12-09",
+  "weekday": "수요일",
   "cards": [
     {
-      "name": "전차",
-      "symbol": "⚡",
-      "slug": "7-chariot"
+      "name": "연인",
+      "symbol": "💕",
+      "slug": "6-lovers"
     },
     {
-      "name": "심판",
-      "symbol": "📯",
-      "slug": "20-judgement"
+      "name": "달",
+      "symbol": "🌕",
+      "slug": "18-moon"
     },
     {
-      "name": "여사제",
-      "symbol": "🌙",
-      "slug": "2-high-priestess"
+      "name": "태양",
+      "symbol": "☀️",
+      "slug": "19-sun"
     }
   ],
-  "summary": "오늘은 「승리」의 에너지가 흐르는 날이에요. 강한 의지로 목표를 향해 전진할 때예요. 승리는 가까워요. 다만 「부활」과 관련된 부분은 조심하고, 여사제가 주는 「직관」의 메시…",
+  "summary": "오늘은 「사랑」의 에너지가 흐르는 날이에요. 중요한 선택의 순간이에요. 마음이 이끄는 대로 선택하세요. 다만 「혼란해소」와 관련된 부분은 조심하고, 태양이 주는 「성공」의 메…",
   "luckyColor": "골드",
   "luckyColorHex": "#fbbf24",
-  "luckyNumber": 8,
-  "url": "/blog/daily/2026-12-08.html"
+  "luckyNumber": 6,
+  "url": "/blog/daily/2026-12-09.html"
 }
