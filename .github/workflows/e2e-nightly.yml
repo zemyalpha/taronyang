@@ -1,0 +1,99 @@
+# GitHub #324 — 야간 풀 E2E 실행 (스모크 2단계 도입의 2단계)
+# 목적: PR 스레드에서 실행하기엔 느린 풀 스펙(216+)을 매일 밤 main 헤드에서 실행해
+# 회귀를 조기 감지한다. PR을 막지 않으며, 실패는 붉은 X + 아티팩트 리포트로 가시화된다.
+# PR 임계 E2E는 ci.yml의 e2e-smoke 잡이 담당한다.
+name: E2E Nightly
+
+on:
+  schedule:
+    # 18:00 UTC = 03:00 KST (트래픽 최저 시간대)
+    - cron: '0 18 * * *'
+  workflow_dispatch:
+
+jobs:
+  e2e-full:
+    # ci.yml e2e-smoke와 동일 사유: Playwright 1.59.1은 ubuntu26.04 바이너리가
+    # 없으므로 24.04로 고정.
+    runs-on: ubuntu-24.04
+    # main 헤드 기준으로 실행 (nightly는 main 회귀 감지가 목적)
+    env:
+      BASE_URL: http://127.0.0.1:8000
+      PORT: '8000'
+      HOST: 127.0.0.1
+      NODE_ENV: development
+      JWT_SECRET: ci-e2e-nightly-secret
+      DATABASE_PATH: /tmp/taronyang-e2e-nightly.db
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: |
+            package-lock.json
+            backend/package-lock.json
+
+      - name: Install root dependencies (Playwright)
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm ci
+
+      - name: Build backend
+        working-directory: backend
+        run: npx tsc
+
+      - name: Start backend server
+        working-directory: backend
+        run: |
+          rm -f "$DATABASE_PATH"
+          nohup node dist/index.js > /tmp/e2e-backend.log 2>&1 &
+          echo "BACKEND_PID=$!" >> "$GITHUB_ENV"
+
+      - name: Wait for backend health
+        run: |
+          for i in $(seq 1 30); do
+            if curl -sf "$BASE_URL/api/health" > /dev/null 2>&1; then
+              echo "Backend healthy after ${i}s"
+              curl -s "$BASE_URL/api/health"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "Backend failed to become healthy; log tail:"
+          tail -50 /tmp/e2e-backend.log
+          exit 1
+
+      - name: Run full E2E suite
+        run: npx playwright test --reporter=html
+
+      - name: Write failure summary
+        if: failure()
+        run: |
+          {
+            echo "## E2E Nightly 결과"
+            echo ""
+            echo "- 실행 시각: $(date -u '+%Y-%m-%d %H:%M UTC')"
+            echo "- 커밋: ${GITHUB_SHA}"
+            echo "- 상태: 실패 — 회귀 의심 항목은 아래 아티팩트 리포트 확인"
+            echo ""
+            echo "알려진 한도: LLM 키(ZAI_API_KEY)가 없어 인증·LLM 의존 스펙은 환경 요인으로 실패할 수 있다 (이슈 #324 논의포인트 3)."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-nightly-report
+          path: |
+            playwright-report/
+            test-results/
+            /tmp/e2e-backend.log
+          retention-days: 14
