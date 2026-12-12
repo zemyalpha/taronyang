@@ -1,26 +1,26 @@
 {
-  "date": "2026-12-11",
-  "weekday": "금요일",
+  "date": "2026-12-12",
+  "weekday": "토요일",
   "cards": [
-    {
-      "name": "바보",
-      "symbol": "🃏",
-      "slug": "0-fool"
-    },
-    {
-      "name": "전차",
-      "symbol": "⚡",
-      "slug": "7-chariot"
-    },
     {
       "name": "절제",
       "symbol": "🏺",
       "slug": "14-temperance"
+    },
+    {
+      "name": "여황제",
+      "symbol": "👑",
+      "slug": "3-empress"
+    },
+    {
+      "name": "여사제",
+      "symbol": "🌙",
+      "slug": "2-high-priestess"
     }
   ],
-  "summary": "오늘은 「새시작」의 에너지가 흐르는 날이에요. 새로운 시작과 무한한 가능성이 열려있어요. 두려움 없이 한 걸음 내디뎌보세요. 다만 「승리」와 관련된 부분은 조심하고, 절제가 …",
-  "luckyColor": "라벤더 퍼플",
-  "luckyColorHex": "#a78bfa",
-  "luckyNumber": 5,
-  "url": "/blog/daily/2026-12-11.html"
+  "summary": "오늘은 「균형」의 에너지가 흐르는 날이에요. 모든 것의 균형이 필요한 시기예요. 극단을 피하고 중용을 지키세요. 다만 「풍요」와 관련된 부분은 조심하고, 여사제가 주는 「직관…",
+  "luckyColor": "선셋 오렌지",
+  "luckyColorHex": "#fb923c",
+  "luckyNumber": 1,
+  "url": "/blog/daily/2026-12-12.html"
 }
