@@ -3,7 +3,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { join, extname, resolve, sep } from 'node:path';
 
 const ROOT = resolve(join(process.cwd(), 'frontend'));
-const PORT = 8000;
+const PORT = Number(process.env.PORT) || 8000;
 
 function isPathSafe(filePath) {
   return filePath === ROOT || filePath.startsWith(ROOT + sep);
