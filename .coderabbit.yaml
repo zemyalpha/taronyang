@@ -18,6 +18,14 @@ reviews:
         - WCAG 2.1 AA accessibility (semantic HTML, aria labels, keyboard nav)
         - Mobile-first responsive design (320px-4K)
         - Performance (minimal JS, lazy loading)
+    - path: apps/gambit-studio/**/*.{ts,tsx}
+      instructions: |
+        Review the Gambit Studio React SPA for:
+        - TypeScript strict-mode compliance (no `any`, explicit return types on exports)
+        - React hooks correctness (complete dependency arrays, stable callbacks)
+        - Accessibility (aria labels, keyboard navigation, focus visibility)
+        - No secrets or API keys in client-side code
+        - Chess logic safety (chess.js calls wrapped so invalid input never crashes the UI)
     - path: .github/workflows/**/*.{yml,yaml}
       instructions: |
         Review GitHub Actions workflows for:
