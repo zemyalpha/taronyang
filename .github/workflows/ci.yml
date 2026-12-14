@@ -42,6 +42,10 @@ jobs:
       - name: Type check
         run: npx tsc --noEmit
 
+      # ZEMA-5670/#320: dist에만 존재하던 라우트가 src에서 사라지는 것을 방지
+      - name: Route parity check (dist/src 라우트 패리티)
+        run: npm run check:route-parity
+
   frontend:
     runs-on: ubuntu-latest
     defaults:

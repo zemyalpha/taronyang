@@ -15,6 +15,7 @@ import { adminRouter } from './routes/admin';
 import { notifyRouter } from './routes/notify';
 import { analyticsRouter } from './routes/analytics';
 import { healthRouter } from './routes/health';
+import { frontendRouter } from './routes/frontend';
 import { startDailyScheduler } from './dailyNotify';
 import { logger } from './logger';
 
@@ -120,9 +121,14 @@ app.use('/api/admin', adminRouter);
 app.use('/api/notifications', notifyRouter);
 app.use('/api/analytics', analyticsRouter);
 
-// 정적 파일 (프론트엔드)
+// 정적 파일 (프론트엔드 자산만 — js/css/icons 하위 디렉토리만 노출)
 const frontendPath = path.join(__dirname, '../../frontend');
-app.use('/static', express.static(frontendPath));
+app.use('/static/js', express.static(path.join(frontendPath, 'js')));
+app.use('/static/css', express.static(path.join(frontendPath, 'css')));
+app.use('/static/icons', express.static(path.join(frontendPath, 'icons'), {
+  maxAge: '1y',
+  immutable: true,
+}));
 
 // PWA 자산 — Service Worker, Web App Manifest, 아이콘
 // SW는 항상 최신 버전을 제공하기 위해 no-cache
@@ -143,6 +149,9 @@ app.use('/icons', express.static(path.join(frontendPath, 'icons'), {
   immutable: true,
 }));
 
+// 프론트엔드 콘텐츠/SEO 라우트 — blog/cards 정적 서빙, .html 301 리다이렉트, SEO 파일 (#320 역이식)
+app.use(frontendRouter);
+
 const htmlPages = [
   { route: '/', file: 'index.html' },
   { route: '/tarot', file: 'tarot.html' },
@@ -151,6 +160,7 @@ const htmlPages = [
   { route: '/mypage', file: 'mypage.html' },
   { route: '/login', file: 'login.html' },
   { route: '/pricing', file: 'pricing.html' },
+  { route: '/faq', file: 'faq.html' },
   { route: '/admin', file: 'admin/index.html' },
 ];
 
@@ -162,6 +172,15 @@ htmlPages.forEach(({ route, file }) => {
 
 // 헬스체크
 app.use('/api/health', healthRouter);
+
+// 404 핸들러 (API는 JSON, HTML은 스타일된 페이지)
+app.use((req, res) => {
+  if (req.path.startsWith('/api/')) {
+    res.status(404).json({ error: '요청한 API 엔드포인트를 찾을 수 없습니다.' });
+    return;
+  }
+  res.status(404).sendFile(path.join(frontendPath, '404.html'));
+});
 
 // 전역 에러 핸들러
 app.use((err: Error, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
