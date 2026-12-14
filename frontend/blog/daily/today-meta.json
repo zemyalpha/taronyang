@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-13",
-  "weekday": "일요일",
+  "date": "2026-12-14",
+  "weekday": "월요일",
   "cards": [
     {
-      "name": "별",
-      "symbol": "⭐",
-      "slug": "17-star"
+      "name": "여사제",
+      "symbol": "🌙",
+      "slug": "2-high-priestess"
     },
     {
-      "name": "힘",
-      "symbol": "🦁",
-      "slug": "8-strength"
+      "name": "여황제",
+      "symbol": "👑",
+      "slug": "3-empress"
     },
     {
       "name": "교황",
@@ -18,9 +18,9 @@
       "slug": "5-hierophant"
     }
   ],
-  "summary": "오늘은 「희망」의 에너지가 흐르는 날이에요. 희망의 빛이 비치고 있어요. 어려움 속에서도 빛은 항상 있어요. 다만 「나약함」과 관련된 부분은 조심하고, 교황이 주는 「전통」의…",
-  "luckyColor": "민트",
-  "luckyColorHex": "#34d399",
-  "luckyNumber": 1,
-  "url": "/blog/daily/2026-12-13.html"
+  "summary": "오늘은 「직관」의 에너지가 흐르는 날이에요. 내면의 목소리에 귀를 기울이세요. 답은 이미 당신 안에 있어요. 다만 「과잉보호」와 관련된 부분은 조심하고, 교황이 주는 「전통」…",
+  "luckyColor": "코랄 핑크",
+  "luckyColorHex": "#fb7185",
+  "luckyNumber": 8,
+  "url": "/blog/daily/2026-12-14.html"
 }
