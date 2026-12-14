@@ -1,5 +1,6 @@
 /** Express 앱 진입점 */
 import express from 'express';
+import compression from 'compression';
 import cors from 'cors';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
@@ -42,6 +43,9 @@ if (config.nodeEnv === 'production') {
     next();
   });
 }
+
+// gzip/deflate 압축 — HTML/CSS/JS 응답 크기 ~70% 절감 (#318: 830f9e0 싱크에서 유실 복구)
+app.use(compression());
 
 // CORS — 프로덕션에서는 명시적으로 허용된 Origin만 검증 (credentials: true + wildcard 금지)
 // Quick Tunnel URL 회전 대응: config.frontendUrl + extraCorsOrigins로 명시적 허용 (ZEMA-2620)
@@ -136,6 +140,17 @@ app.get('/manifest.json', (_req, res) => {
   res.set('Content-Type', 'application/manifest+json; charset=utf-8');
   res.set('Cache-Control', 'public, max-age=3600');
   res.sendFile(path.join(frontendPath, 'manifest.json'));
+});
+// 루트 파비콘/애플아이콘 — 브라우저가 자동 요청하는 기본 경로 처리
+// (#318: 830f9e0 싱크에서 유실 복구 — iOS 홈스크린 추가 시 404 방지)
+app.get('/favicon.ico', (_req, res) => {
+  res.set('Content-Type', 'image/png');
+  res.set('Cache-Control', 'public, max-age=86400');
+  res.sendFile(path.join(frontendPath, 'icons', 'favicon-32.png'));
+});
+app.get('/apple-touch-icon.png', (_req, res) => {
+  res.set('Cache-Control', 'public, max-age=86400');
+  res.sendFile(path.join(frontendPath, 'icons', 'apple-touch-icon.png'));
 });
 // 아이콘 — 장기 캐싱 (immutable)
 app.use('/icons', express.static(path.join(frontendPath, 'icons'), {

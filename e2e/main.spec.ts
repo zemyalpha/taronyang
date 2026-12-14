@@ -33,10 +33,12 @@ test.describe('메인 페이지', () => {
     await expect(dailyText).not.toHaveText('로딩 중...');
   });
 
-  test('통계 숫자 표시', async ({ page }) => {
+  test('가짜 사용자 통계(#today-count) 미표시 — 회귀 가드 (ZEMA-3191)', async ({ page }) => {
+    // 28fe975 (PR #160)에서 가짜 통계가 의도 제거됨.
+    // 하드코딩된 통계가 다시 돌아오는 것을 방지하는 회귀 가드.
     await page.goto('/');
-    const count = page.locator('#today-count');
-    await expect(count).not.toHaveText('-');
+    await expect(page.locator('#today-count')).toHaveCount(0);
+    await expect(page.locator('.stats')).toHaveCount(0);
   });
 
   test('로그인 링크 동작', async ({ page }) => {

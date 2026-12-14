@@ -8,9 +8,13 @@ console.log('🔮 타로냥 로딩 완료');
 
 // === PWA: Service Worker 등록 ===
 if ('serviceWorker' in navigator) {
-  // 새로운 서비스 워커가 제어권을 잡으면 페이지를 새로고침하여 최신 에셋 반영
+  // 페이지 로드 시점에 기존 SW가 제어 중이었는지 기록
+  // — 신규 설치·claim(첫 방문)은 reload 없이 그대로 진행하고,
+  //   기존 SW 교체(업데이트 배포) 시에만 새로고침하여 최신 에셋 반영 (#318)
+  const hadControllerOnLoad = Boolean(navigator.serviceWorker.controller);
   let refreshing = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadControllerOnLoad) return; // 첫 설치 claim — 예고 없는 자동 리로드 금지
     if (!refreshing) {
       refreshing = true;
       window.location.reload();
